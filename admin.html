@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin – HaMza Phone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { padding: 30px; font-family: 'Poppins', sans-serif; background:#f5f5f5;}
+        .login-form, .admin-form { max-width: 400px; margin: auto; background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        input, select { width: 100%; padding:10px; margin:8px 0; border-radius:6px; border:1px solid #ccc;}
+        button { padding:12px; border:none; border-radius:25px; background:#d4af37; color:#000; font-weight:600; cursor:pointer; transition:0.3s;}
+        button:hover { transform: scale(1.05);}
+        .hidden { display:none; }
+        h2 { text-align:center; margin-bottom:15px;}
+    </style>
+</head>
+<body>
+
+<div class="login-form" id="loginForm">
+    <h2>Admin Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button id="loginBtn">Login</button>
+</div>
+
+<div class="admin-form hidden" id="adminForm">
+    <h2>Add New Product</h2>
+    <input type="text" id="productName" placeholder="Product Name">
+    <input type="text" id="brand" placeholder="Brand">
+    <input type="text" id="condition" placeholder="Condition (New/Used)">
+    <input type="text" id="storage" placeholder="Storage (128GB/256GB)">
+    <input type="text" id="price" placeholder="Price ($)">
+    <input type="text" id="image" placeholder="Image URL (images/productX.jpg)">
+    <button id="addProductBtn">Add Product</button>
+    <p id="successMsg" style="color:green; text-align:center;"></p>
+</div>
+
+<!-- Firebase SDK -->
+<script type="module">
+    // Firebase imports
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
+
+    // Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyDi4kSJ_mQZXpHQDP8cU6T0V6iZ8_zDAf0",
+      authDomain: "hamzaphone-c0407.firebaseapp.com",
+      projectId: "hamzaphone-c0407",
+      storageBucket: "hamzaphone-c0407.appspot.com",
+      messagingSenderId: "71729042050",
+      appId: "1:71729042050:web:b4f6bdf35cb6fc078cda9b"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Login logic
+    const loginForm = document.getElementById("loginForm");
+    const adminForm = document.getElementById("adminForm");
+    const loginBtn = document.getElementById("loginBtn");
+
+    loginBtn.addEventListener("click", () => {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        if(username === "admin" && password === "1234"){
+            loginForm.classList.add("hidden");
+            adminForm.classList.remove("hidden");
+        } else {
+            alert("Incorrect username or password");
+        }
+    });
+
+    // Add Product
+    const addBtn = document.getElementById("addProductBtn");
+    addBtn.addEventListener("click", async () => {
+        const name = document.getElementById("productName").value;
+        const brand = document.getElementById("brand").value;
+        const condition = document.getElementById("condition").value;
+        const storage = document.getElementById("storage").value;
+        const price = document.getElementById("price").value;
+        const image = document.getElementById("image").value;
+
+        if(!name || !price || !image){
+            alert("Please fill at least Name, Price, and Image");
+            return;
+        }
+
+        try {
+            await addDoc(collection(db, "products"), {
+                name, brand, condition, storage, price, image, createdAt: new Date()
+            });
+
+            document.getElementById("successMsg").innerText = "Product added to Firebase!";
+            document.getElementById("productName").value = "";
+            document.getElementById("brand").value = "";
+            document.getElementById("condition").value = "";
+            document.getElementById("storage").value = "";
+            document.getElementById("price").value = "";
+            document.getElementById("image").value = "";
+
+        } catch (error) {
+            alert("Error adding product: " + error);
+        }
+    });
+</script>
+
+</body>
+</html>

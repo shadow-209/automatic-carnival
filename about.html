@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About – HaMza Phone</title>
+
+    <!-- French luxury font -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .section {
+            background: #111;
+            color: #fff;
+            padding: 40px 25px;
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .section p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .section img {
+            width: 100%;
+            max-width: 700px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .values {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .value-box {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            flex: 1;
+            min-width: 150px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .value-box:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Fade-in animation */
+        .fade-in {
+            animation: fadeUp 1.2s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media(max-width:768px){
+            .section h2 {
+                font-size: 28px;
+            }
+            .values {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="nav-logo">
+        <img src="images/logo.png" alt="HaMza Phone Logo">
+        <span>HaMza Phone Store</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<!-- ABOUT SECTION -->
+<section class="section fade-in">
+    <h2>About HaMza Phone</h2>
+    <p>Professional shop specialized in selling, buying, and exchanging smartphones. Located in Souk El Gourna N447 – Tétouan.</p>
+
+    <img src="images/shop.jpg" alt="Shop Interior">
+
+    <div class="values">
+        <div class="value-box">Trust</div>
+        <div class="value-box">Quality</div>
+        <div class="value-box">Professionalism</div>
+    </div>
+</section>
+
+<footer>
+    © 2025 HaMza Phone – All Rights Reserved
+</footer>
+
+</body>
+</html>

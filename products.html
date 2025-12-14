@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products – HaMza Phone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav>
+    <div class="nav-logo">
+        <img src="images/logo.png" alt="HaMza Phone Logo">
+        <span>HaMza Phone Store</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content fade-in">
+        <h1>
+            <span class="gold">Nos Produits</span><br>
+            Smartphones, Accessoires & Plus
+        </h1>
+    </div>
+</section>
+
+<section class="products-container">
+    <h2>Our Products</h2>
+
+    <!-- Filters -->
+    <div class="filters">
+        <select id="brandFilter">
+            <option value="">All Brands</option>
+            <option value="iPhone">iPhone</option>
+            <option value="Samsung">Samsung</option>
+        </select>
+
+        <select id="conditionFilter">
+            <option value="">Condition</option>
+            <option value="New">New</option>
+            <option value="Used">Used</option>
+        </select>
+
+        <select id="storageFilter">
+            <option value="">Storage</option>
+            <option value="128GB">128GB</option>
+            <option value="256GB">256GB</option>
+            <option value="512GB">512GB</option>
+        </select>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+</section>
+
+<footer>
+    © 2025 HaMza Phone – All Rights Reserved
+</footer>
+
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDi4kSJ_mQZXpHQDP8cU6T0V6iZ8_zDAf0",
+  authDomain: "hamzaphone-c0407.firebaseapp.com",
+  projectId: "hamzaphone-c0407",
+  storageBucket: "hamzaphone-c0407.appspot.com",
+  messagingSenderId: "71729042050",
+  appId: "1:71729042050:web:b4f6bdf35cb6fc078cda9b"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// DOM Elements
+const productGrid = document.getElementById("productGrid");
+const brandFilter = document.getElementById("brandFilter");
+const conditionFilter = document.getElementById("conditionFilter");
+const storageFilter = document.getElementById("storageFilter");
+
+let products = [];
+
+// Fetch products from Firebase
+async function fetchProducts() {
+    const querySnapshot = await getDocs(collection(db, "products"));
+    products = [];
+    querySnapshot.forEach((doc) => {
+        products.push(doc.data());
+    });
+    renderProducts(products);
+}
+
+// Render products
+function renderProducts(list) {
+    productGrid.innerHTML = "";
+    list.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <h3>${product.name}</h3>
+            ${product.condition ? `<span class="badge">${product.condition}</span>` : ""}
+            <p>${product.price}</p>
+            <a href="https://wa.me/+212630311000?text=Hi,%20I%20want%20to%20buy%20${encodeURIComponent(product.name)}" target="_blank" class="btn buy-btn">Buy Now</a>
+        `;
+        productGrid.appendChild(card);
+    });
+}
+
+// Filters
+function filterProducts() {
+    const brand = brandFilter.value;
+    const condition = conditionFilter.value;
+    const storage = storageFilter.value;
+
+    const filtered = products.filter(p => {
+        return (brand === "" || p.brand === brand) &&
+               (condition === "" || p.condition === condition) &&
+               (storage === "" || p.storage === storage);
+    });
+
+    renderProducts(filtered);
+}
+
+brandFilter.addEventListener("change", filterProducts);
+conditionFilter.addEventListener("change", filterProducts);
+storageFilter.addEventListener("change", filterProducts);
+
+// Initial fetch
+fetchProducts();
+</script>
+
+</body>
+</html>
